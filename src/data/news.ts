@@ -5,6 +5,7 @@
 import type { NewsItem } from '~/types'
 import { externalLinks } from './site'
 
+import taiwan2026Image from '~/assets/images/news/taiwan2026.webp'
 import gasshuku2026Image from '~/assets/images/news/gasshuku2026.png'
 import ryoko2024Image from '~/assets/images/news/ryoko2024.jpg'
 import iso27001Image from '~/assets/images/iso27001.png'
@@ -24,6 +25,14 @@ import vulsImage from '~/assets/images/news/vuls-logo-large.png'
 export const homeNewsCount = 4
 
 export const news: NewsItem[] = [
+  {
+    date: '2026.11',
+    category: 'ブログ',
+    title: '社員合宿 台湾編',
+    body: '今年の社員旅行は台湾へ行ってきました。会社としては2回目の海外です。',
+    href: 'https://note.com/omeroid/n/n14c286748c6e',
+    picture: { image: taiwan2026Image, alt: '社員合宿 台湾編' },
+  },
   {
     date: '2026.08',
     category: 'お知らせ',
