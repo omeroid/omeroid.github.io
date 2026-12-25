@@ -30,16 +30,14 @@ const config = JSON.stringify({
 })
 ---
 
-{
-  !isMailto && (
-    <script
-      is:inline
-      async
-      defer
-      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    />
-  )
-}
+{!isMailto && (
+  <script
+    is:inline
+    async
+    defer
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  />
+)}
 
 <form
   class="cform"
@@ -57,11 +55,9 @@ const config = JSON.stringify({
       class="cform__select"
     >
       <option value="" disabled selected>{contactTypes.placeholder}</option>
-      {
-        contactTypes.options.map((option) => (
-          <option value={option}>{option}</option>
-        ))
-      }
+      {contactTypes.options.map((option) => <option value={option}>
+        {option}
+      </option>)}
     </select>
     <input
       type="text"
@@ -96,7 +92,8 @@ const config = JSON.stringify({
       placeholder="ご相談内容（箇条書きで構いません）"
       aria-label="ご相談内容"
       maxlength="5000"
-      required></textarea>
+      required
+    ></textarea>
 
     {/* ハニーポット。人には見えず、埋まっていたらスパムとして扱われる */}
     <div class="cform__trap" aria-hidden="true">
@@ -111,29 +108,23 @@ const config = JSON.stringify({
       </label>
     </div>
 
-    {
-      !isMailto && (
-        <div
-          class="cf-turnstile cform__captcha"
-          data-sitekey={turnstileSiteKey}
-          data-language="ja"
-          data-theme="light"
-        />
-      )
-    }
+    {!isMailto && (
+      <div
+        class="cf-turnstile cform__captcha"
+        data-sitekey={turnstileSiteKey}
+        data-language="ja"
+        data-theme="light"
+      />
+    )}
 
     <p class="cform__status" role="status" aria-live="polite" hidden></p>
 
     <button type="submit" class="cform__submit">{submitLabel}</button>
 
-    {
-      isMailto && (
-        <p class="cform__note">
-          送信ボタンを押すとメールソフトの作成画面が開きます。開かない場合は
-          <a href={`mailto:${mailto}`}>{mailto}</a> へ直接お送りください。
-        </p>
-      )
-    }
+    {isMailto && <p class="cform__note">
+      送信ボタンを押すとメールソフトの作成画面が開きます。開かない場合は
+      <a href={`mailto:${mailto}`}>{mailto}</a> へ直接お送りください。
+    </p>}
 
     <noscript>
       <p class="cform__note">

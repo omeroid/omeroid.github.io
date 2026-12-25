@@ -11,39 +11,35 @@ import { services } from '~/data/home'
   <div class="container services">
     <Eyebrow label={services.eyebrow} reveal={0} />
     <h2 class="heading services__title" data-reveal="1">
-      {
-        services.title.map((line, i) => (
-          <>
-            {i > 0 && <br />}
-            {line}
-          </>
-        ))
-      }
+      {services.title.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line}
+        </>
+      ))}
     </h2>
 
     <div class="grid grid--2 services__grid">
-      {
-        services.items.map((item, i) => (
-          <a class="services__card" href={item.href} data-reveal={2 + i}>
-            <Picture
-              picture={item.picture}
-              height="clamp(200px, 24vw, 290px)"
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
-            <div class="services__head">
-              <span class="en services__no">{item.no}</span>
-              <h3 class="services__name">{item.title}</h3>
-            </div>
-            <p class="services__body">{item.body}</p>
-            <div class="services__tags">
-              {item.tags.map((tag) => (
-                <Pill>{tag}</Pill>
-              ))}
-            </div>
-            <ArrowLink class="services__link">詳しく見る</ArrowLink>
-          </a>
-        ))
-      }
+      {services.items.map((item, i) => <a
+        class="services__card"
+        href={item.href}
+        data-reveal={2 + i}
+      >
+        <Picture
+          picture={item.picture}
+          height="clamp(200px, 24vw, 290px)"
+          loading={i === 0 ? 'eager' : 'lazy'}
+        />
+        <div class="services__head">
+          <span class="en services__no">{item.no}</span>
+          <h3 class="services__name">{item.title}</h3>
+        </div>
+        <p class="services__body">{item.body}</p>
+        <div class="services__tags">
+          {item.tags.map((tag) => <Pill>{tag}</Pill>)}
+        </div>
+        <ArrowLink class="services__link">詳しく見る</ArrowLink>
+      </a>)}
     </div>
 
     <Btn

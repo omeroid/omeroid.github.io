@@ -7,42 +7,31 @@ import { pickup } from '~/data/home'
 const isExternal = (href: string) => /^https?:/.test(href)
 ---
 
-{
-  pickup.items.length > 0 && (
-    <section class="pickup">
-      <div class="container pickup__inner">
-        <Eyebrow label={pickup.eyebrow} />
-        <div class="pickup__list">
-          {pickup.items.map((item) => (
-            <a
-              class="pickup__card"
-              href={item.href}
-              target={isExternal(item.href) ? '_blank' : undefined}
-              rel={isExternal(item.href) ? 'noopener' : undefined}
-            >
-              <div class="pickup__body">
-                <div class="pickup__meta">
-                  <span
-                    class="en pickup__badge"
-                    style={accentStyle(item.accent)}
-                  >
-                    {item.badge}
-                  </span>
-                  <span class="en pickup__eyebrow">{item.eyebrow}</span>
-                </div>
-                <div class="pickup__title">{item.title}</div>
-                <p class="pickup__text">{item.body}</p>
-              </div>
-              <span class="pickup__mark" aria-hidden="true">
-                →
-              </span>
-            </a>
-          ))}
+{pickup.items.length > 0 && <section class="pickup">
+  <div class="container pickup__inner">
+    <Eyebrow label={pickup.eyebrow} />
+    <div class="pickup__list">
+      {pickup.items.map((item) => <a
+        class="pickup__card"
+        href={item.href}
+        target={isExternal(item.href) ? '_blank' : undefined}
+        rel={isExternal(item.href) ? 'noopener' : undefined}
+      >
+        <div class="pickup__body">
+          <div class="pickup__meta">
+            <span class="en pickup__badge" style={accentStyle(item.accent)}>
+              {item.badge}
+            </span>
+            <span class="en pickup__eyebrow">{item.eyebrow}</span>
+          </div>
+          <div class="pickup__title">{item.title}</div>
+          <p class="pickup__text">{item.body}</p>
         </div>
-      </div>
-    </section>
-  )
-}
+        <span class="pickup__mark" aria-hidden="true"> → </span>
+      </a>)}
+    </div>
+  </div>
+</section>}
 
 <style>
   .pickup {

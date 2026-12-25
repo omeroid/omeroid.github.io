@@ -130,47 +130,41 @@ const isMulti = filterMode === 'multi'
       data-reveal="3"
       style={`--works-stat-cols:${workStats.length}`}
     >
-      {
-        workStats.map((stat) => (
-          <div class:list={['works__stat', stat.featured && 'is-featured']}>
-            <div class="en works__stat-label">{stat.label}</div>
-            <div class="works__stat-value">
-              <span class="en works__stat-num" data-countup={stat.value}>
-                {stat.value}
+      {workStats.map((stat) => <div
+        class:list={['works__stat', stat.featured && 'is-featured']}
+      >
+        <div class="en works__stat-label">{stat.label}</div>
+        <div class="works__stat-value">
+          <span class="en works__stat-num" data-countup={stat.value}>
+            {stat.value}
+          </span>
+          {stat.suffix && <span class="en works__stat-suffix"
+            >{stat.suffix}</span
+          >}
+          <span class="works__stat-unit">{stat.unit}</span>
+          {stat.value2 !== undefined && (
+            <>
+              <span
+                class="en works__stat-num is-sub"
+                data-countup={stat.value2}
+              >
+                {stat.value2}
               </span>
-              {stat.suffix && (
-                <span class="en works__stat-suffix">{stat.suffix}</span>
-              )}
-              <span class="works__stat-unit">{stat.unit}</span>
-              {stat.value2 !== undefined && (
-                <>
-                  <span
-                    class="en works__stat-num is-sub"
-                    data-countup={stat.value2}
-                  >
-                    {stat.value2}
-                  </span>
-                  <span class="works__stat-unit">{stat.unit2}</span>
-                </>
-              )}
-            </div>
-            <div class="works__stat-note">{stat.note}</div>
-          </div>
-        ))
-      }
+              <span class="works__stat-unit">{stat.unit2}</span>
+            </>
+          )}
+        </div>
+        <div class="works__stat-note">{stat.note}</div>
+      </div>)}
     </div>
 
     <div class="works__list-head" data-reveal="4">
       <h3 class="works__list-title">{worksListHeading.title}</h3>
       <div class="en works__legend">
-        {
-          worksListHeading.legend && (
-            <span class="works__legend-item">
-              <span class="works__legend-bar" />
-              {worksListHeading.legend}
-            </span>
-          )
-        }
+        {worksListHeading.legend && <span class="works__legend-item">
+          <span class="works__legend-bar" />
+          {worksListHeading.legend}
+        </span>}
         <span>
           {worksListHeading.legend && '／ '}{worksListHeading.range}
         </span>
@@ -181,13 +175,9 @@ const isMulti = filterMode === 'multi'
       <div class="works__filters-head">
         <div class="works__filters-lead">
           {worksFilterLabels.lead}
-          {
-            worksFilterLabels.leadNote && (
-              <span class="works__filters-note">
-                {worksFilterLabels.leadNote}
-              </span>
-            )
-          }
+          {worksFilterLabels.leadNote && <span class="works__filters-note">
+            {worksFilterLabels.leadNote}
+          </span>}
           <span class="en works__count" data-works-count>
             {works.length} / {works.length}
           </span>
@@ -201,190 +191,163 @@ const isMulti = filterMode === 'multi'
           >
             {worksFilterLabels.all}
           </button>
-          {
-            isMulti && (
-              <button
-                type="button"
-                class="works__chip works__toggle"
-                aria-expanded="false"
-                data-works-toggle
-                data-open={worksFilterLabels.open}
-                data-close={worksFilterLabels.close}
-              >
-                <span data-works-toggle-label>{worksFilterLabels.open}</span>
-                <span class="works__toggle-icon" />
-              </button>
-            )
-          }
+          {isMulti && <button
+            type="button"
+            class="works__chip works__toggle"
+            aria-expanded="false"
+            data-works-toggle
+            data-open={worksFilterLabels.open}
+            data-close={worksFilterLabels.close}
+          >
+            <span data-works-toggle-label>{worksFilterLabels.open}</span>
+            <span class="works__toggle-icon" />
+          </button>}
         </div>
       </div>
 
       <div class="works__filter-groups" data-works-groups>
-        {
-          groups.map((group) => (
-            <div class="works__filter-group">
-              <div class="works__filter-label">
-                <span class="en">
-                  {group.no} ／ {group.label}{' '}
-                  <span class="is-wide">{group.en}</span>
-                </span>
-                <span class="works__rule" />
-              </div>
-              <div class="works__chips">
-                {group.items.map((item) => (
-                  <button
-                    type="button"
-                    class="works__chip"
-                    data-works-chip
-                    data-g={group.field.toLowerCase()}
-                    data-v={item.name}
-                  >
-                    {item.name}
-                    <span class="en works__chip-count">{item.count}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))
-        }
+        {groups.map((group) => <div class="works__filter-group">
+          <div class="works__filter-label">
+            <span class="en">
+              {group.no} ／ {group.label}{' '}
+              <span class="is-wide">{group.en}</span>
+            </span>
+            <span class="works__rule" />
+          </div>
+          <div class="works__chips">
+            {group.items.map((item) => <button
+              type="button"
+              class="works__chip"
+              data-works-chip
+              data-g={group.field.toLowerCase()}
+              data-v={item.name}
+            >
+              {item.name}
+              <span class="en works__chip-count">{item.count}</span>
+            </button>)}
+          </div>
+        </div>)}
       </div>
     </div>
 
-    {
-      layout === 'rows' ? (
-        <div class="works__rows" data-works-list data-reveal="5">
-          {works.map((row) => (
-            <article class="works__row" data-work-row {...rowAttrs(row)}>
-              <div>
-                <div class="en works__category">{row.category}</div>
-                <h4 class="works__client">{row.client}</h4>
-                <div class="works__tags">
-                  {row.tags.map((tag) => (
-                    <span class="works__tag">{tag}</span>
-                  ))}
-                  {(row.techs ?? []).map((tech) => (
-                    <span class="en works__tech">{tech}</span>
-                  ))}
-                </div>
-              </div>
-              <div class="works__col-body">
-                <p class="works__body">{row.body}</p>
-                {(row.phase?.length || row.dealFlow || row.contract) && (
-                  <div class="works__meta">
-                    {row.phase && row.phase.length > 0 && (
-                      <span>{row.phase.join(' ／ ')}</span>
-                    )}
-                    {(row.dealFlow || row.contract) && (
-                      <span>
-                        {[row.dealFlow, row.contract]
-                          .filter(Boolean)
-                          .join(' ／ ')}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div>
-                <div class="works__duration">
-                  <span class="works__months">{duration(row.months ?? 0)}</span>
-                  <span
-                    class:list={[
-                      'en',
-                      'works__period',
-                      row.end === undefined && 'is-ongoing',
-                    ]}
-                  >
-                    {period(row)}
-                  </span>
-                </div>
-                <div class="works__track">
-                  <div
-                    class:list={[
-                      'works__bar',
-                      row.end === undefined && 'is-ongoing',
-                    ]}
-                    data-bar={Math.round(((row.months ?? 0) / maxMonths) * 100)}
-                  />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="works__cards" data-works-list data-reveal="5">
-          {works.map((row) => (
-            <article class="works__card" data-work-row {...rowAttrs(row)}>
-              <div class="en works__category">{row.category}</div>
-              {row.scale && <span class="works__scale">{row.scale}</span>}
-              <h4 class="works__client">{row.client}</h4>
-              {row.background || row.approach || row.outcome ? (
-                <div class="works__flow">
-                  {row.background && (
-                    <div class="works__flow-step">
-                      <span class="works__flow-label">背景・課題</span>
-                      <p class="works__flow-body">{row.background}</p>
-                    </div>
-                  )}
-                  {row.approach && (
-                    <div class="works__flow-step">
-                      <span class="works__flow-label">アプローチ</span>
-                      <p class="works__flow-body">{row.approach}</p>
-                    </div>
-                  )}
-                  {row.outcome && (
-                    <div class="works__flow-step">
-                      <span class="works__flow-label">成果</span>
-                      <p class="works__flow-body">{row.outcome}</p>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <p class="works__body">{row.body}</p>
-              )}
-              <div class="works__tags">
-                {row.tags.map((tag) => (
-                  <span class="works__tag">{tag}</span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      )
-    }
+    {layout === 'rows' ? (
+      <div class="works__rows" data-works-list data-reveal="5">
+        {works.map((row) => <article
+          class="works__row"
+          data-work-row
+          {...rowAttrs(row)}
+        >
+          <div>
+            <div class="en works__category">{row.category}</div>
+            <h4 class="works__client">{row.client}</h4>
+            <div class="works__tags">
+              {row.tags.map((tag) => <span class="works__tag">{tag}</span>)}
+              {(row.techs ?? []).map((tech) => <span class="en works__tech"
+                >{tech}</span
+              >)}
+            </div>
+          </div>
+          <div class="works__col-body">
+            <p class="works__body">{row.body}</p>
+            {(row.phase?.length || row.dealFlow || row.contract) && <div
+              class="works__meta"
+            >
+              {row.phase && row.phase.length > 0 && <span
+                >{row.phase.join(' ／ ')}</span
+              >}
+              {(row.dealFlow || row.contract) && <span>
+                {[row.dealFlow, row.contract].filter(Boolean).join(' ／ ')}
+              </span>}
+            </div>}
+          </div>
+          <div>
+            <div class="works__duration">
+              <span class="works__months">{duration(row.months ?? 0)}</span>
+              <span
+                class:list={[
+                  'en',
+                  'works__period',
+                  row.end === undefined && 'is-ongoing',
+                ]}
+              >
+                {period(row)}
+              </span>
+            </div>
+            <div class="works__track">
+              <div
+                class:list={[
+                  'works__bar',
+                  row.end === undefined && 'is-ongoing',
+                ]}
+                data-bar={Math.round(((row.months ?? 0) / maxMonths) * 100)}
+              />
+            </div>
+          </div>
+        </article>)}
+      </div>
+    ) : (
+      <div class="works__cards" data-works-list data-reveal="5">
+        {works.map((row) => <article
+          class="works__card"
+          data-work-row
+          {...rowAttrs(row)}
+        >
+          <div class="en works__category">{row.category}</div>
+          {row.scale && <span class="works__scale">{row.scale}</span>}
+          <h4 class="works__client">{row.client}</h4>
+          {row.background || row.approach || row.outcome ? (
+            <div class="works__flow">
+              {row.background && <div class="works__flow-step">
+                <span class="works__flow-label">背景・課題</span>
+                <p class="works__flow-body">{row.background}</p>
+              </div>}
+              {row.approach && <div class="works__flow-step">
+                <span class="works__flow-label">アプローチ</span>
+                <p class="works__flow-body">{row.approach}</p>
+              </div>}
+              {row.outcome && <div class="works__flow-step">
+                <span class="works__flow-label">成果</span>
+                <p class="works__flow-body">{row.outcome}</p>
+              </div>}
+            </div>
+          ) : (
+            <p class="works__body">{row.body}</p>
+          )}
+          <div class="works__tags">
+            {row.tags.map((tag) => <span class="works__tag">{tag}</span>)}
+          </div>
+        </article>)}
+      </div>
+    )}
 
-    {
-      perPage && (
-        <div class="works__pager" data-works-pager hidden>
-          <button
-            type="button"
-            class="works__page-btn"
-            data-works-page="prev"
-            aria-label="前のページ"
-          >
-            ← 前へ
-          </button>
-          <div class="works__pagenums" data-works-pagenums />
-          <button
-            type="button"
-            class="works__page-btn"
-            data-works-page="next"
-            aria-label="次のページ"
-          >
-            次へ →
-          </button>
-        </div>
-      )
-    }
+    {perPage && <div class="works__pager" data-works-pager hidden>
+      <button
+        type="button"
+        class="works__page-btn"
+        data-works-page="prev"
+        aria-label="前のページ"
+      >
+        ← 前へ
+      </button>
+      <div class="works__pagenums" data-works-pagenums />
+      <button
+        type="button"
+        class="works__page-btn"
+        data-works-page="next"
+        aria-label="次のページ"
+      >
+        次へ →
+      </button>
+    </div>}
 
     <div class="works__empty" data-works-empty hidden>{emptyText}</div>
 
-    {
-      worksFootnotes.map((note, i) => (
-        <p class="works__footnote" data-reveal={6 + i}>
-          {note}
-        </p>
-      ))
-    }
+    {worksFootnotes.map((note, i) => <p
+      class="works__footnote"
+      data-reveal={6 + i}
+    >
+      {note}
+    </p>)}
   </div>
 </Section>
 <style>

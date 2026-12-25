@@ -15,13 +15,11 @@ const { inset, blur, opacity, blobs }: BlobPreset = blobPresets[preset]
   style={`inset:${inset};filter:blur(${blur}px);opacity:${opacity}`}
   aria-hidden="true"
 >
-  {
-    blobs.map((b) => (
-      <span
-        style={`left:${b.left}%;top:${b.top}%;width:${b.width}%;height:${b.height}%;background:radial-gradient(circle, var(--c-${b.color}) 0%, rgb(var(--c-${b.color}-rgb) / 0) 70%);animation:omeFloat${b.motion} ${b.duration}s ease-in-out infinite${b.reverse ? ' reverse' : ''}`}
-      />
-    ))
-  }
+  {blobs.map((b) => (
+    <span
+      style={`left:${b.left}%;top:${b.top}%;width:${b.width}%;height:${b.height}%;background:radial-gradient(circle, var(--c-${b.color}) 0%, rgb(var(--c-${b.color}-rgb) / 0) 70%);animation:omeFloat${b.motion} ${b.duration}s ease-in-out infinite${b.reverse ? ' reverse' : ''}`}
+    />
+  ))}
 </div>
 
 <style>

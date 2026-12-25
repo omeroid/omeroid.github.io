@@ -10,22 +10,19 @@ import { why } from '~/data/home'
     <div class="why__body">
       <Eyebrow label={why.eyebrow} reveal={0} />
       <h2 class="heading why__title" data-reveal="1">
-        {
-          why.title.map((line, i) => (
-            <>
-              {i > 0 && <br />}
-              {line}
-            </>
-          ))
-        }
+        {why.title.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
       </h2>
-      {
-        why.paragraphs.map((text, i) => (
-          <p class="lead why__text" data-reveal={2 + i}>
-            {text}
-          </p>
-        ))
-      }
+      {why.paragraphs.map((text, i) => <p
+        class="lead why__text"
+        data-reveal={2 + i}
+      >
+        {text}
+      </p>)}
       <ArrowLink href={why.link.href} class="why__link" reveal={4}>
         {why.link.label}
       </ArrowLink>

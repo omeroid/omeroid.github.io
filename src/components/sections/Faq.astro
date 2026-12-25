@@ -24,29 +24,23 @@ const { items, surface = 'bg' } = Astro.props
     <div class="faq__head">
       <Eyebrow label={faqHeading.eyebrow} reveal={0} />
       <h2 class="heading faq__title" data-reveal="1">
-        {
-          faqHeading.title.map((line, i) => (
-            <>
-              {i > 0 && <br />}
-              {line}
-            </>
-          ))
-        }
+        {faqHeading.title.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
       </h2>
     </div>
 
     <dl class="faq__list">
-      {
-        items.map((faq, i) => (
-          <div class="faq__row" data-reveal={2 + i}>
-            <div class="en faq__no">Q{i + 1}</div>
-            <div>
-              <dt class="faq__q">{faq.question}</dt>
-              <dd class="faq__a">{faq.answer}</dd>
-            </div>
-          </div>
-        ))
-      }
+      {items.map((faq, i) => <div class="faq__row" data-reveal={2 + i}>
+        <div class="en faq__no">Q{i + 1}</div>
+        <div>
+          <dt class="faq__q">{faq.question}</dt>
+          <dd class="faq__a">{faq.answer}</dd>
+        </div>
+      </div>)}
     </dl>
   </div>
 </section>

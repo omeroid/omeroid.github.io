@@ -17,31 +17,27 @@ const { items, as: Tag = 'h4', revealFrom = 2 }: Props = Astro.props
 ---
 
 <div class="insights">
-  {
-    items.map((item, i) => {
-      const Row = item.href ? 'a' : 'div'
-      const isExternal = !!item.href && /^https?:/.test(item.href)
-      return (
-        <Row
-          class:list={['insights__row', item.href && 'is-link']}
-          href={item.href}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener' : undefined}
-          data-cat={item.category}
-          data-reveal={revealFrom + i}
-        >
-          <div class="insights__meta">
-            <span class="en insights__date">{item.date}</span>
-            <span class="insights__cat">{item.category}</span>
-          </div>
-          <Tag class="insights__title">{item.title}</Tag>
-          <span class="en insights__mark" aria-hidden="true">
-            {item.href ? '→' : ''}
-          </span>
-        </Row>
-      )
-    })
-  }
+  {items.map((item, i) => {
+    const Row = item.href ? 'a' : 'div'
+    const isExternal = !!item.href && /^https?:/.test(item.href)
+    return <Row
+      class:list={['insights__row', item.href && 'is-link']}
+      href={item.href}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener' : undefined}
+      data-cat={item.category}
+      data-reveal={revealFrom + i}
+    >
+      <div class="insights__meta">
+        <span class="en insights__date">{item.date}</span>
+        <span class="insights__cat">{item.category}</span>
+      </div>
+      <Tag class="insights__title">{item.title}</Tag>
+      <span class="en insights__mark" aria-hidden="true">
+        {item.href ? '→' : ''}
+      </span>
+    </Row>
+  })}
 </div>
 
 <style>

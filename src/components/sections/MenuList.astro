@@ -20,27 +20,23 @@ const { heading, rows, surface = 'bg' } = Astro.props
   <SectionHead {...heading} />
 
   <div class="menu">
-    {
-      rows.map((row, i) => (
-        <div
-          class="menu__row"
-          style={accentStyle(row.accent, row.accentPair)}
-          data-reveal={3 + i}
-        >
-          <Dots
-            accent={row.accent}
-            pair={row.accentPair}
-            size={19}
-            class="menu__dots"
-          />
-          <h3 class="menu__title">{row.title}</h3>
-          <div>
-            <p class="menu__body">{row.body}</p>
-            <p class="en menu__meta">{row.meta}</p>
-          </div>
-        </div>
-      ))
-    }
+    {rows.map((row, i) => <div
+      class="menu__row"
+      style={accentStyle(row.accent, row.accentPair)}
+      data-reveal={3 + i}
+    >
+      <Dots
+        accent={row.accent}
+        pair={row.accentPair}
+        size={19}
+        class="menu__dots"
+      />
+      <h3 class="menu__title">{row.title}</h3>
+      <div>
+        <p class="menu__body">{row.body}</p>
+        <p class="en menu__meta">{row.meta}</p>
+      </div>
+    </div>)}
   </div>
 </Section>
 

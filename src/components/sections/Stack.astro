@@ -19,33 +19,27 @@ const { surface = 'alt' }: Props = Astro.props
   <SectionHead {...stackHeading} />
 
   <div class="grid grid--4 stack">
-    {
-      stackGroups.map((group, i) => (
-        <div
-          class="stack__group"
-          style={accentStyle(group.accent)}
-          data-reveal={3 + i}
-          data-tint
-        >
-          <span class="tint-layer" />
-          <div class="en stack__label">{group.label}</div>
-          <ul class="stack__list">
-            {group.items.map((item) => (
-              <li class="stack__item">
-                {item.icon ? (
-                  <StackIcon icon={item.icon} dark={item.darkIcon} size={22} />
-                ) : (
-                  <span class="en stack__abbr" aria-hidden="true">
-                    {item.name.slice(0, 3)}
-                  </span>
-                )}
-                <span class="en">{item.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    {stackGroups.map((group, i) => <div
+      class="stack__group"
+      style={accentStyle(group.accent)}
+      data-reveal={3 + i}
+      data-tint
+    >
+      <span class="tint-layer" />
+      <div class="en stack__label">{group.label}</div>
+      <ul class="stack__list">
+        {group.items.map((item) => <li class="stack__item">
+          {item.icon ? (
+            <StackIcon icon={item.icon} dark={item.darkIcon} size={22} />
+          ) : (
+            <span class="en stack__abbr" aria-hidden="true">
+              {item.name.slice(0, 3)}
+            </span>
+          )}
+          <span class="en">{item.name}</span>
+        </li>)}
+      </ul>
+    </div>)}
   </div>
 
   <p class="stack__footnote" data-reveal="7">{stackFootnote}</p>

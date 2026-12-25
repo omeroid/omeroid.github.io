@@ -37,22 +37,16 @@ const lines = Array.isArray(title) ? title : [title]
     class:list={['heading', 'section-head__title', size === 'sm' && 'is-sm']}
     data-reveal="1"
   >
-    {
-      lines.map((line, i) => (
-        <>
-          {i > 0 && <br />}
-          {line}
-        </>
-      ))
-    }
+    {lines.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {line}
+      </>
+    ))}
   </Tag>
-  {
-    lead && (
-      <p class="lead section-head__lead" data-reveal="2">
-        {lead}
-      </p>
-    )
-  }
+  {lead && <p class="lead section-head__lead" data-reveal="2">
+    {lead}
+  </p>}
 </div>
 
 <style>

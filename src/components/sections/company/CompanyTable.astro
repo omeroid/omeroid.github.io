@@ -13,21 +13,17 @@ import { companyRows } from '~/data/company'
   />
 
   <dl class="table">
-    {
-      companyRows.map((row, i) => (
-        <div class="table__row" data-reveal={2 + i}>
-          <dt class="en table__label">{row.label}</dt>
-          <dd class="table__value">
-            {row.value.map((line, j) => (
-              <>
-                {j > 0 && <br />}
-                {line}
-              </>
-            ))}
-          </dd>
-        </div>
-      ))
-    }
+    {companyRows.map((row, i) => <div class="table__row" data-reveal={2 + i}>
+      <dt class="en table__label">{row.label}</dt>
+      <dd class="table__value">
+        {row.value.map((line, j) => (
+          <>
+            {j > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </dd>
+    </div>)}
   </dl>
 </Section>
 

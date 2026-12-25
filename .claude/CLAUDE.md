@@ -1,6 +1,6 @@
 # omeroid.github.io
 
-omeroid株式会社のコーポレートサイト。**Astro 5 による静的サイト（SSG）**。UIフレームワークは使わず、
+omeroid株式会社のコーポレートサイト。**Astro 7 による静的サイト（SSG）**。UIフレームワークは使わず、
 Astro コンポーネント + 素の CSS + 最小限の TypeScript で構成している。
 
 ## コマンド

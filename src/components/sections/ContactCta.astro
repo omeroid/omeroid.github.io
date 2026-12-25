@@ -28,14 +28,12 @@ const { as: Tag = 'h2', surface = 'bg' }: Props = Astro.props
     <div>
       <Eyebrow label={contactCta.eyebrow} reveal={0} />
       <Tag class="heading contact-cta__title" data-reveal="1">
-        {
-          contactCta.title.map((line, i) => (
-            <>
-              {i > 0 && <br />}
-              {line}
-            </>
-          ))
-        }
+        {contactCta.title.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
       </Tag>
       <p class="lead contact-cta__lead" data-reveal="2">{contactCta.lead}</p>
     </div>

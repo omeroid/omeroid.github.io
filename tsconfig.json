@@ -3,9 +3,8 @@
   "include": [".astro/types.d.ts", "**/*.ts", "**/*.astro"],
   "exclude": ["dist"],
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": ["./src/*"]
     }
   }
 }

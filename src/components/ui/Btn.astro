@@ -32,13 +32,7 @@ const Tag = href ? 'a' : 'button'
   data-reveal={reveal}
 >
   <slot />
-  {
-    arrow && (
-      <span class="en btn__arrow" aria-hidden="true">
-        →
-      </span>
-    )
-  }
+  {arrow && <span class="en btn__arrow" aria-hidden="true"> → </span>}
 </Tag>
 
 <style>

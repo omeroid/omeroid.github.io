@@ -11,19 +11,15 @@ const { items, cols = 3, revealFrom = 1, class: className } = Astro.props
 ---
 
 <div class:list={['cells', `cells--${cols}`, className]}>
-  {
-    items.map((item, i) => (
-      <div
-        class:list={['cells__item', item.wide && 'cells__item--wide']}
-        data-reveal={revealFrom + i}
-      >
-        {item.title && <h3 class="cells__title">{item.title}</h3>}
-        <p class:list={['cells__body', !item.title && 'is-lead']}>
-          {item.body}
-        </p>
-      </div>
-    ))
-  }
+  {items.map((item, i) => <div
+    class:list={['cells__item', item.wide && 'cells__item--wide']}
+    data-reveal={revealFrom + i}
+  >
+    {item.title && <h3 class="cells__title">{item.title}</h3>}
+    <p class:list={['cells__body', !item.title && 'is-lead']}>
+      {item.body}
+    </p>
+  </div>)}
 </div>
 
 <style>
