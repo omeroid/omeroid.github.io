@@ -25,18 +25,16 @@ const {
   class:list={['picture-row', className]}
   style={`--cols:${columns};--row-h:${height}`}
 >
-  {
-    pictures.map((picture, i) => (
-      <Picture
-        picture={picture}
-        height="100%"
-        radius={radius}
-        sizes="(max-width: 736px) 100vw, 33vw"
-        class="picture-row__item"
-        reveal={i}
-      />
-    ))
-  }
+  {pictures.map((picture, i) => (
+    <Picture
+      picture={picture}
+      height="100%"
+      radius={radius}
+      sizes="(max-width: 736px) 100vw, 33vw"
+      class="picture-row__item"
+      reveal={i}
+    />
+  ))}
 </div>
 
 <style>

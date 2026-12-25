@@ -25,33 +25,25 @@ const { surface = 'alt' }: Props = Astro.props
   />
 
   <ol class="process" style={`--steps:${consultingProcessSteps.length}`}>
-    {
-      consultingProcessSteps.map((step, i) => (
-        <li class="process__item" data-reveal={3 + i}>
-          <div
-            class="process__bar"
-            style={gradientBarStyle(step.from, step.to)}
-          />
-          <div class="en process__step">{step.step}</div>
-          <h3 class="process__title">{step.title}</h3>
-          <p class="process__body">{step.body}</p>
-        </li>
-      ))
-    }
+    {consultingProcessSteps.map((step, i) => <li
+      class="process__item"
+      data-reveal={3 + i}
+    >
+      <div class="process__bar" style={gradientBarStyle(step.from, step.to)} />
+      <div class="en process__step">{step.step}</div>
+      <h3 class="process__title">{step.title}</h3>
+      <p class="process__body">{step.body}</p>
+    </li>)}
   </ol>
 
   <div
     class="grid grid--3 process__promises"
     data-reveal={3 + consultingProcessSteps.length}
   >
-    {
-      consultingProcessPromises.map((promise) => (
-        <div class="process__promise">
-          <h4 class="process__promise-title">{promise.title}</h4>
-          <p class="process__body">{promise.body}</p>
-        </div>
-      ))
-    }
+    {consultingProcessPromises.map((promise) => <div class="process__promise">
+      <h4 class="process__promise-title">{promise.title}</h4>
+      <p class="process__body">{promise.body}</p>
+    </div>)}
   </div>
 </Section>
 

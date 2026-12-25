@@ -27,75 +27,69 @@ const isCurrentItem = (item: (typeof nav)[number]) =>
 
     <nav class="header__nav" aria-label="グローバルナビゲーション">
       <ul class="header__list">
-        {
-          nav.map((item) =>
-            item.children ? (
-              <li class="header__menu" data-menu>
-                <button
-                  type="button"
-                  class:list={[
-                    'header__link',
-                    isCurrentItem(item) && 'is-current',
-                  ]}
-                  aria-expanded="false"
-                  data-menu-button
+        {nav.map((item) =>
+          item.children ? (
+            <li class="header__menu" data-menu>
+              <button
+                type="button"
+                class:list={[
+                  'header__link',
+                  isCurrentItem(item) && 'is-current',
+                ]}
+                aria-expanded="false"
+                data-menu-button
+              >
+                {item.label}
+                <span class="en header__caret" aria-hidden="true"> ▾ </span>
+              </button>
+              <div class="header__dropdown" data-menu-panel hidden>
+                <ul class="header__dropdown-list">
+                  {item.children.map((child) => <li>
+                    <a
+                      href={child.href}
+                      class:list={[
+                        'header__dropdown-link',
+                        isCurrent(child.href) && 'is-current',
+                      ]}
+                      target={isExternal(child.href) ? '_blank' : undefined}
+                      rel={isExternal(child.href) ? 'noopener' : undefined}
+                      aria-current={isCurrent(child.href) ? 'page' : undefined}
+                    >
+                      {child.label}
+                      {isExternal(child.href) && <span
+                        class="en header__ext"
+                        aria-hidden="true"
+                      >
+                        ↗
+                      </span>}
+                    </a>
+                  </li>)}
+                </ul>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'header__link',
+                  isCurrent(item.href) && 'is-current',
+                ]}
+                target={isExternal(item.href ?? '') ? '_blank' : undefined}
+                rel={isExternal(item.href ?? '') ? 'noopener' : undefined}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+                {isExternal(item.href ?? '') && <span
+                  class="en header__ext"
+                  aria-hidden="true"
                 >
-                  {item.label}
-                  <span class="en header__caret" aria-hidden="true">
-                    ▾
-                  </span>
-                </button>
-                <div class="header__dropdown" data-menu-panel hidden>
-                  <ul class="header__dropdown-list">
-                    {item.children.map((child) => (
-                      <li>
-                        <a
-                          href={child.href}
-                          class:list={[
-                            'header__dropdown-link',
-                            isCurrent(child.href) && 'is-current',
-                          ]}
-                          target={isExternal(child.href) ? '_blank' : undefined}
-                          rel={isExternal(child.href) ? 'noopener' : undefined}
-                          aria-current={
-                            isCurrent(child.href) ? 'page' : undefined
-                          }
-                        >
-                          {child.label}
-                          {isExternal(child.href) && (
-                            <span class="en header__ext" aria-hidden="true">
-                              ↗
-                            </span>
-                          )}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ) : (
-              <li>
-                <a
-                  href={item.href}
-                  class:list={[
-                    'header__link',
-                    isCurrent(item.href) && 'is-current',
-                  ]}
-                  target={isExternal(item.href ?? '') ? '_blank' : undefined}
-                  rel={isExternal(item.href ?? '') ? 'noopener' : undefined}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                  {isExternal(item.href ?? '') && (
-                    <span class="en header__ext" aria-hidden="true">
-                      ↗
-                    </span>
-                  )}
-                </a>
-              </li>
-            )
+                  ↗
+                </span>}
+              </a>
+            </li>
           )
-        }
+        )}
       </ul>
       <a href={headerCta.href} class="header__cta">{headerCta.label}</a>
     </nav>
@@ -114,55 +108,53 @@ const isCurrentItem = (item: (typeof nav)[number]) =>
 
   <div class="header__drawer" id="mobile-nav" hidden>
     <ul class="header__drawer-list">
-      {
-        nav.map((item) =>
-          item.children ? (
-            <li>
-              <span class="header__drawer-label">{item.label}</span>
-              <ul>
-                {item.children.map((child) => (
-                  <li>
-                    <a
-                      href={child.href}
-                      class:list={[
-                        'header__drawer-child',
-                        isCurrent(child.href) && 'is-current',
-                      ]}
-                      target={isExternal(child.href) ? '_blank' : undefined}
-                      rel={isExternal(child.href) ? 'noopener' : undefined}
-                      aria-current={isCurrent(child.href) ? 'page' : undefined}
-                    >
-                      {child.label}
-                      {isExternal(child.href) && (
-                        <span class="en header__ext" aria-hidden="true">
-                          ↗
-                        </span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ) : (
-            <li>
-              <a
-                href={item.href}
-                class:list={[isCurrent(item.href) && 'is-current']}
-                target={isExternal(item.href ?? '') ? '_blank' : undefined}
-                rel={isExternal(item.href ?? '') ? 'noopener' : undefined}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-                {isExternal(item.href ?? '') && (
-                  <span class="en header__ext" aria-hidden="true">
+      {nav.map((item) =>
+        item.children ? (
+          <li>
+            <span class="header__drawer-label">{item.label}</span>
+            <ul>
+              {item.children.map((child) => <li>
+                <a
+                  href={child.href}
+                  class:list={[
+                    'header__drawer-child',
+                    isCurrent(child.href) && 'is-current',
+                  ]}
+                  target={isExternal(child.href) ? '_blank' : undefined}
+                  rel={isExternal(child.href) ? 'noopener' : undefined}
+                  aria-current={isCurrent(child.href) ? 'page' : undefined}
+                >
+                  {child.label}
+                  {isExternal(child.href) && <span
+                    class="en header__ext"
+                    aria-hidden="true"
+                  >
                     ↗
-                  </span>
-                )}
-              </a>
-            </li>
-          )
+                  </span>}
+                </a>
+              </li>)}
+            </ul>
+          </li>
+        ) : (
+          <li>
+            <a
+              href={item.href}
+              class:list={[isCurrent(item.href) && 'is-current']}
+              target={isExternal(item.href ?? '') ? '_blank' : undefined}
+              rel={isExternal(item.href ?? '') ? 'noopener' : undefined}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+              {isExternal(item.href ?? '') && <span
+                class="en header__ext"
+                aria-hidden="true"
+              >
+                ↗
+              </span>}
+            </a>
+          </li>
         )
-      }
+      )}
     </ul>
     <a href={headerCta.href} class="header__cta header__cta--drawer">
       {headerCta.label}

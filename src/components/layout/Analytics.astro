@@ -11,15 +11,10 @@ const gaId = site.gaId
 const gtagInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)},{anonymize_ip:true});`
 ---
 
-{
-  gaId && (
-    <Fragment>
-      <script
-        is:inline
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-      />
-      <script is:inline set:html={gtagInit} />
-    </Fragment>
-  )
-}
+{gaId && <Fragment>
+  <script
+    is:inline
+    async
+    src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+  />
+  <script is:inline set:html={gtagInit} /></Fragment>}

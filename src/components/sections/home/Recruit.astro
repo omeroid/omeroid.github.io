@@ -11,14 +11,12 @@ import { recruit } from '~/data/home'
     <div>
       <Eyebrow label={recruit.eyebrow} reveal={0} />
       <h2 class="heading recruit__title" data-reveal="1">
-        {
-          recruit.title.map((line, i) => (
-            <>
-              {i > 0 && <br />}
-              {line}
-            </>
-          ))
-        }
+        {recruit.title.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
       </h2>
       <p class="lead recruit__lead" data-reveal="2">{recruit.lead}</p>
       <div class="recruit__tags" data-reveal="3">
@@ -36,18 +34,16 @@ import { recruit } from '~/data/home'
     </div>
 
     <div class="recruit__gallery">
-      {
-        recruit.pictures.map((picture, i) => (
-          <Picture
-            picture={picture}
-            height="100%"
-            radius="var(--radius)"
-            sizes="(max-width: 900px) 50vw, 25vw"
-            class={`recruit__pic recruit__pic--${i + 1}`}
-            reveal={2 + i}
-          />
-        ))
-      }
+      {recruit.pictures.map((picture, i) => (
+        <Picture
+          picture={picture}
+          height="100%"
+          radius="var(--radius)"
+          sizes="(max-width: 900px) 50vw, 25vw"
+          class={`recruit__pic recruit__pic--${i + 1}`}
+          reveal={2 + i}
+        />
+      ))}
     </div>
   </div>
 </section>

@@ -10,18 +10,14 @@ const words = tickerWords
 
 <section class="ticker" data-ticker>
   <div class="ticker__track" aria-hidden="true">
-    {
-      [0, 1].map(() => (
-        <div class="ticker__set">
-          {words.map((word) => (
-            <>
-              <span>{word}</span>
-              <span>◦</span>
-            </>
-          ))}
-        </div>
-      ))
-    }
+    {[0, 1].map(() => <div class="ticker__set">
+      {words.map((word) => (
+        <>
+          <span>{word}</span>
+          <span>◦</span>
+        </>
+      ))}
+    </div>)}
   </div>
 
   <div class="ticker__control">

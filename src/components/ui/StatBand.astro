@@ -12,17 +12,13 @@ const { stats, size = 'lg', class: className } = Astro.props
 ---
 
 <div class:list={['stats', `is-${size}`, className]}>
-  {
-    stats.map((s, i) => (
-      <div class="stats__cell" data-reveal={i}>
-        <div class="stats__value">
-          {s.value}
-          {s.unit && <span class="stats__unit">{s.unit}</span>}
-        </div>
-        <div class="en stats__label">{s.label}</div>
-      </div>
-    ))
-  }
+  {stats.map((s, i) => <div class="stats__cell" data-reveal={i}>
+    <div class="stats__value">
+      {s.value}
+      {s.unit && <span class="stats__unit">{s.unit}</span>}
+    </div>
+    <div class="en stats__label">{s.label}</div>
+  </div>)}
 </div>
 
 <style>

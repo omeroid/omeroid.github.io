@@ -6,32 +6,26 @@ import { products } from '~/data/product'
 
 <section class="section section--bordered">
   <div class="container products">
-    {
-      products.map((product, i) => (
-        <article
-          class:list={['products__row', product.reverse && 'is-reverse']}
-          data-reveal={i}
-        >
-          <Picture
-            picture={product.picture}
-            height="clamp(220px, 26vw, 340px)"
-            radius="10px"
-            class="products__pic"
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-          <div class="products__body">
-            <div class="en products__label">{product.label}</div>
-            <h2 class="products__title">{product.title}</h2>
-            <p class="products__text">{product.body}</p>
-            {product.href && (
-              <ArrowLink href={product.href} class="products__link">
-                {product.linkLabel ?? '詳細を見る'}
-              </ArrowLink>
-            )}
-          </div>
-        </article>
-      ))
-    }
+    {products.map((product, i) => <article
+      class:list={['products__row', product.reverse && 'is-reverse']}
+      data-reveal={i}
+    >
+      <Picture
+        picture={product.picture}
+        height="clamp(220px, 26vw, 340px)"
+        radius="10px"
+        class="products__pic"
+        loading={i === 0 ? 'eager' : 'lazy'}
+      />
+      <div class="products__body">
+        <div class="en products__label">{product.label}</div>
+        <h2 class="products__title">{product.title}</h2>
+        <p class="products__text">{product.body}</p>
+        {product.href && <ArrowLink href={product.href} class="products__link">
+          {product.linkLabel ?? '詳細を見る'}
+        </ArrowLink>}
+      </div>
+    </article>)}
   </div>
 </section>
 

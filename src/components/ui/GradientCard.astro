@@ -54,13 +54,9 @@ const pair: AccentKey | undefined = accentPair
   <TitleTag class:list={['gcard__title', `is-${titleSize}`]}>{title}</TitleTag>
   <p class="gcard__body">{body}</p>
   {footnote && <div class="gcard__footnote">{footnote}</div>}
-  {
-    linkLabel && (
-      <ArrowLink size="sm" class="gcard__link">
-        {linkLabel}
-      </ArrowLink>
-    )
-  }
+  {linkLabel && <ArrowLink size="sm" class="gcard__link">
+    {linkLabel}
+  </ArrowLink>}
   <slot />
 </Tag>
 

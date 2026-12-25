@@ -8,34 +8,29 @@ import { hero } from '~/data/home'
   <div class="hero__mark" data-reveal="0">
     <Logo width="100%" />
     <div class="hero__dots" aria-hidden="true">
-      {
-        hero.markDots.map((accent) => (
-          <span class={`hero__dot hero__dot--${accent}`} />
-        ))
-      }
+      {hero.markDots.map((accent) => (
+        <span class={`hero__dot hero__dot--${accent}`} />
+      ))}
     </div>
   </div>
 
   <div class="hero__body">
     <h1 class="heading hero__title" data-reveal="1">
-      {
-        hero.title.map((line, i) => (
-          <>
-            {i > 0 && <br />}
-            {line}
-          </>
-        ))
-      }
+      {hero.title.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line}
+        </>
+      ))}
     </h1>
     <p class="en hero__subtitle" data-reveal="2">{hero.subtitle}</p>
     <div class="hero__actions" data-reveal="3">
-      {
-        hero.buttons.map((button) => (
-          <Btn href={button.href} variant={button.variant ?? 'outline'}>
-            {button.label}
-          </Btn>
-        ))
-      }
+      {hero.buttons.map((button) => <Btn
+        href={button.href}
+        variant={button.variant ?? 'outline'}
+      >
+        {button.label}
+      </Btn>)}
     </div>
   </div>
 

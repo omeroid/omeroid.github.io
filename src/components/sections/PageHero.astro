@@ -37,27 +37,21 @@ const {
       class:list={['heading', 'hero__title', size === 'md' && 'is-md']}
       data-reveal="1"
     >
-      {
-        title.map((line, i) => (
-          <>
-            {i > 0 && <br />}
-            {line}
-          </>
-        ))
-      }
+      {title.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line}
+        </>
+      ))}
     </h1>
     <p class="lead hero__lead" data-reveal="2">{lead}</p>
 
-    {
-      cta && (
-        <div class="hero__actions" data-reveal="3">
-          <Btn href={cta.href} variant="solid">
-            {cta.label}
-          </Btn>
-          {ctaNote && <span class="hero__note">{ctaNote}</span>}
-        </div>
-      )
-    }
+    {cta && <div class="hero__actions" data-reveal="3">
+      <Btn href={cta.href} variant="solid">
+        {cta.label}
+      </Btn>
+      {ctaNote && <span class="hero__note">{ctaNote}</span>}
+    </div>}
 
     <slot />
   </div>

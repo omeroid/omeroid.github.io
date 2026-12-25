@@ -31,13 +31,13 @@ import {
         <button type="button" class="chip is-on" data-cat-filter="all">
           {insightsFilterLabels.all}
         </button>
-        {
-          insightCategories.map((category) => (
-            <button type="button" class="chip" data-cat-filter={category}>
-              {category}
-            </button>
-          ))
-        }
+        {insightCategories.map((category) => <button
+          type="button"
+          class="chip"
+          data-cat-filter={category}
+        >
+          {category}
+        </button>)}
       </div>
 
       <InsightList items={insights} as="h3" revealFrom={1} />

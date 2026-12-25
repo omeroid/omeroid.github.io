@@ -50,12 +50,10 @@ const ogImageUrl = new URL(ogImage ?? site.ogImage, site.url).href
       rel="stylesheet"
     />
 
-    {
-      /*
+    {/*
       JS が動く環境だけスクロール演出を有効にする（無効時は最初から表示）。
       演出スクリプトの読み込みに失敗した場合は .js を外して本文を必ず表示する。
-    */
-    }
+    */}
     <script is:inline>
       if ('IntersectionObserver' in window) {
         var root = document.documentElement

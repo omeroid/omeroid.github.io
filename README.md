@@ -2,7 +2,7 @@
 
 omeroid株式会社のコーポレートサイト（https://www.omeroid.com ）。
 
-Astro 5 による静的サイト生成（SSG）。UIフレームワークは使わず、Astro コンポーネント + 素の CSS +
+Astro 7 による静的サイト生成（SSG）。UIフレームワークは使わず、Astro コンポーネント + 素の CSS +
 最小限の TypeScript で構成しています。
 
 ## セットアップ

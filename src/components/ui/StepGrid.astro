@@ -11,15 +11,11 @@ const { steps, revealFrom = 3 } = Astro.props
 ---
 
 <ol class="steps">
-  {
-    steps.map((step, i) => (
-      <li class="steps__item" data-reveal={revealFrom + i}>
-        <div class="en steps__no">{step.step}</div>
-        <h3 class="steps__title">{step.title}</h3>
-        <p class="steps__body">{step.body}</p>
-      </li>
-    ))
-  }
+  {steps.map((step, i) => <li class="steps__item" data-reveal={revealFrom + i}>
+    <div class="en steps__no">{step.step}</div>
+    <h3 class="steps__title">{step.title}</h3>
+    <p class="steps__body">{step.body}</p>
+  </li>)}
 </ol>
 
 <style>

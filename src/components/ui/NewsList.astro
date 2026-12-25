@@ -21,32 +21,28 @@ const shouldShowBody = (item: NewsItem) =>
 ---
 
 <div class="news">
-  {
-    items.map((item, i) => {
-      const Tag = item.href ? 'a' : 'div'
-      return (
-        <Tag
-          class:list={['news__row', item.href && 'is-link']}
-          href={item.href}
-          target={item.href ? '_blank' : undefined}
-          rel={item.href ? 'noopener' : undefined}
-          data-reveal={revealFrom + i}
-        >
-          <div class="news__main">
-            <div class="news__meta">
-              <span class="en news__date">{item.date}</span>
-              <span class="news__category">{item.category}</span>
-            </div>
-            <span class="news__title">{item.title}</span>
-            {shouldShowBody(item) && <p class="news__body">{item.body}</p>}
-          </div>
-          <span class="en news__mark" aria-hidden="true">
-            {item.href ? '→' : ''}
-          </span>
-        </Tag>
-      )
-    })
-  }
+  {items.map((item, i) => {
+    const Tag = item.href ? 'a' : 'div'
+    return <Tag
+      class:list={['news__row', item.href && 'is-link']}
+      href={item.href}
+      target={item.href ? '_blank' : undefined}
+      rel={item.href ? 'noopener' : undefined}
+      data-reveal={revealFrom + i}
+    >
+      <div class="news__main">
+        <div class="news__meta">
+          <span class="en news__date">{item.date}</span>
+          <span class="news__category">{item.category}</span>
+        </div>
+        <span class="news__title">{item.title}</span>
+        {shouldShowBody(item) && <p class="news__body">{item.body}</p>}
+      </div>
+      <span class="en news__mark" aria-hidden="true">
+        {item.href ? '→' : ''}
+      </span>
+    </Tag>
+  })}
 </div>
 
 <style>

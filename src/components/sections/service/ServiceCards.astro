@@ -8,43 +8,29 @@ import { serviceCards, servicePrograms } from '~/data/service'
 <section class="section section--bordered">
   <div class="container">
     <div class="grid grid--2 svc__grid">
-      {
-        serviceCards.map((card, i) => (
-          <GradientCard
-            {...card}
-            titleTag="h2"
-            titleSize="lg"
-            fill
-            reveal={i}
-          />
-        ))
-      }
+      {serviceCards.map((card, i) => (
+        <GradientCard {...card} titleTag="h2" titleSize="lg" fill reveal={i} />
+      ))}
     </div>
 
     <div class="svc__programs">
-      {
-        servicePrograms.map((program, i) => (
-          <a
-            class="svc__program"
-            href={program.href}
-            target="_blank"
-            rel="noopener"
-            data-reveal={serviceCards.length + i}
-          >
-            <div class="svc__program-head">
-              <div class="en svc__program-eyebrow">{program.eyebrow}</div>
-              <div class="svc__program-title">{program.title}</div>
-            </div>
-            <p class="svc__program-body">{program.body}</p>
-            <span class="svc__program-link">
-              {program.linkLabel}
-              <span class="en svc__ext" aria-hidden="true">
-                ↗
-              </span>
-            </span>
-          </a>
-        ))
-      }
+      {servicePrograms.map((program, i) => <a
+        class="svc__program"
+        href={program.href}
+        target="_blank"
+        rel="noopener"
+        data-reveal={serviceCards.length + i}
+      >
+        <div class="svc__program-head">
+          <div class="en svc__program-eyebrow">{program.eyebrow}</div>
+          <div class="svc__program-title">{program.title}</div>
+        </div>
+        <p class="svc__program-body">{program.body}</p>
+        <span class="svc__program-link">
+          {program.linkLabel}
+          <span class="en svc__ext" aria-hidden="true"> ↗ </span>
+        </span>
+      </a>)}
     </div>
   </div>
 </section>

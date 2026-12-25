@@ -14,21 +14,17 @@ import { members } from '~/data/company'
   />
 
   <div class="grid grid--3 members">
-    {
-      members.map((member, i) => (
-        <article data-reveal={2 + i}>
-          <Picture
-            picture={member.picture}
-            height="clamp(260px, 28vw, 320px)"
-            radius="var(--radius)"
-            sizes="(max-width: 736px) 100vw, 33vw"
-          />
-          <div class="en members__role">{member.role}</div>
-          <h3 class="members__name">{member.name}</h3>
-          <p class="members__body">{member.body}</p>
-        </article>
-      ))
-    }
+    {members.map((member, i) => <article data-reveal={2 + i}>
+      <Picture
+        picture={member.picture}
+        height="clamp(260px, 28vw, 320px)"
+        radius="var(--radius)"
+        sizes="(max-width: 736px) 100vw, 33vw"
+      />
+      <div class="en members__role">{member.role}</div>
+      <h3 class="members__name">{member.name}</h3>
+      <p class="members__body">{member.body}</p>
+    </article>)}
   </div>
 </Section>
 

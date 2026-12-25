@@ -54,19 +54,17 @@ const style = [
   style={style}
   data-reveal={reveal}
 >
-  {
-    image ? (
-      <Image
-        src={image}
-        alt={alt}
-        widths={widths}
-        sizes={sizes}
-        loading={loading}
-      />
-    ) : (
-      <span class="pic__label">{placeholder ?? alt}</span>
-    )
-  }
+  {image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+    />
+  ) : (
+    <span class="pic__label">{placeholder ?? alt}</span>
+  )}
 </div>
 
 <style>

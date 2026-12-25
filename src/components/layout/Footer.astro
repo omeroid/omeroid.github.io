@@ -15,44 +15,35 @@ const isExternal = (href: string) => /^https?:/.test(href)
         class="footer__social"
         href={externalLinks.facebook}
         target="_blank"
-        rel="noopener">Facebook</a
+        rel="noopener"
+        >Facebook</a
       >
     </div>
 
-    {
-      footerColumns.map((col) => (
-        <nav class="footer__col" aria-label={col.label}>
-          <div class="en footer__col-label">{col.label}</div>
-          <ul>
-            {col.links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target={isExternal(link.href) ? '_blank' : undefined}
-                  rel={isExternal(link.href) ? 'noopener' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ))
-    }
+    {footerColumns.map((col) => <nav class="footer__col" aria-label={col.label}>
+      <div class="en footer__col-label">{col.label}</div>
+      <ul>
+        {col.links.map((link) => <li>
+          <a
+            href={link.href}
+            target={isExternal(link.href) ? '_blank' : undefined}
+            rel={isExternal(link.href) ? 'noopener' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>)}
+      </ul>
+    </nav>)}
   </div>
 
   <div class="container footer__bottom">
     <small class="en footer__copy">© {year} omeroid Inc.</small>
     <ul class="footer__meta">
-      {
-        footerMeta.map((link) => (
-          <li>
-            <a href={link.href} target="_blank" rel="noopener">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
+      {footerMeta.map((link) => <li>
+        <a href={link.href} target="_blank" rel="noopener">
+          {link.label}
+        </a>
+      </li>)}
     </ul>
   </div>
 </footer>

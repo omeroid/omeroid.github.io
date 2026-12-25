@@ -21,16 +21,14 @@ const { surface = 'alt' }: Props = Astro.props
 
   <div class="flow" data-reveal="3">
     <ol class="flow__steps" style={`--steps:${itAiFlowSteps.length}`}>
-      {
-        itAiFlowSteps.map((step, i) => (
-          <li class:list={['flow__item', step.highlight && 'is-human']}>
-            <div class="en flow__num">{i + 1}</div>
-            <div class="en flow__tool">{step.tool}</div>
-            <h3 class="flow__title">{step.title}</h3>
-            <p class="flow__body">{step.body}</p>
-          </li>
-        ))
-      }
+      {itAiFlowSteps.map((step, i) => <li
+        class:list={['flow__item', step.highlight && 'is-human']}
+      >
+        <div class="en flow__num">{i + 1}</div>
+        <div class="en flow__tool">{step.tool}</div>
+        <h3 class="flow__title">{step.title}</h3>
+        <p class="flow__body">{step.body}</p>
+      </li>)}
     </ol>
 
     <p class="flow__note">
