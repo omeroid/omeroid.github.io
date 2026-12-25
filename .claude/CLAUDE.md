@@ -15,6 +15,10 @@ Astro コンポーネント + 素の CSS + 最小限の TypeScript で構成し�
 
 ※ `yarn check` は yarn 1 の組み込みコマンドと衝突するため使わない（`yarn typecheck` を使う）。
 
+※ `package.json` の `resolutions` は、svgo（astro の依存）が脆弱性のある css-what 7 / domutils 3 系を要求するため、
+svgo 配下だけ修正版へ上げている。**svgo が css-select 7 以上 / css-what 8.1 以上に対応したら外す。**
+TypeScript は `@astrojs/check` が 7 に未対応なので 6 系のままにする。
+
 ## ディレクトリ構成
 
 ```

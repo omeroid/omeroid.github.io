@@ -35,5 +35,10 @@
     "prettier-plugin-astro": "^1.1.2",
     "simple-icons": "^16.41.0",
     "typescript": "^6.0.3"
+  },
+  "resolutions": {
+    "**/svgo/css-select": "^7.0.0",
+    "**/svgo/**/css-what": "^8.1.0",
+    "**/svgo/**/domutils": "^4.1.2"
   }
 }
